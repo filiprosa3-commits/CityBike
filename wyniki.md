@@ -3,5 +3,14 @@
 - Przejazdy po walidacji: 4,965,672
 - Stacje: 2,501
 - Dni pogody: 30
-- Czas wczytywania: 18.6 s
+- Czas wczytywania: 17.1 s
+
+## 1. Srednia predkosc w zaleznosci od pogody
+
+| Pogoda | Srednia predkosc |
+|---|---|
+| Ulewa (>= 10 mm) | 11.22 km/h |
+| bez deszczu ale wietrznie | 11.11 km/h |
+| Lekki deszcz | 10.97 km/h |
+| bez deszczu i bez wiatru | 10.87 km/h |
 
