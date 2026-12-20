@@ -35,4 +35,13 @@ foreach (var p in Queries.PredkoscAPogoda(rides, stations, weather))
     writer.WriteLine($"| {p.Pogoda} | {p.SredniaPredkosc:F2} km/h |");
 writer.WriteLine();
 
+// 2. Godzina szczytu w poszczegolnych dniach tygodnia
+writer.WriteLine("## 2. Godzina szczytu w poszczegolnych dniach tygodnia");
+writer.WriteLine();
+writer.WriteLine("| Dzien tygodnia | Godzina szczytu | Srednio przejazdow w tej godzinie |");
+writer.WriteLine("|---|---|---|");
+foreach (var d in Queries.SzczytWDniachTygodnia(rides))
+    writer.WriteLine($"| {d.Dzien} | {d.GodzinaSzczytu:00}:00 | {d.SrednioPrzejazdow:F0} |");
+writer.WriteLine();
+
 Console.WriteLine($"Gotowe w {sw.Elapsed.TotalSeconds:F1} s. Wyniki zapisano do wyniki.md");

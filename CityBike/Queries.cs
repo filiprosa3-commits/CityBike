@@ -38,4 +38,28 @@ public static class Queries
             .OrderByDescending(x => x.SredniaPredkosc)
             .ToList();
     }
+    // kwerenda 2: dla kazdego dnia tygodnia sprawdza o której godzinie jest największy tłok na rowerach i ile średnio przejazdów wtedy startuje
+    public static List<(DayOfWeek Dzien, int GodzinaSzczytu, double SrednioPrzejazdow)> SzczytWDniachTygodnia(
+        List<Ride> rides)
+    {
+        return rides
+            .GroupBy(r => r.StartedAt.DayOfWeek)
+            .Select(g =>
+            {
+                int liczbaDni = g.Select(r => r.Data).Distinct().Count();
+
+                var szczyt = g
+                    .GroupBy(r => r.Godzina)
+                    .OrderByDescending(h => h.Count())
+                    .First();
+
+                return (
+                    Dzien: g.Key,
+                    GodzinaSzczytu: szczyt.Key,
+                    SrednioPrzejazdow: (double)szczyt.Count() / liczbaDni
+                );
+            })
+            .OrderBy(x => x.Dzien == DayOfWeek.Sunday ? 7 : (int)x.Dzien)
+            .ToList();
+    }
 }
