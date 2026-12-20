@@ -100,5 +100,25 @@ public static class Queries
             })
             .ToList();
     }
+    // kwerenda 5: udzial rowerow elektrycznych w dniach tygodnia (%)
+    public static List<(DayOfWeek Dzien, double UdzialElektrykow)> UdzialElektrykowWDniach(
+        List<Ride> rides)
+    {
+        return rides
+            .GroupBy(r => r.StartedAt.DayOfWeek)
+            .Select(g =>
+            {
+                int razem = g.Count();
+                int elektryki = g.Count(r => r.BikeType != BikeType.Classic);
+                double udzial = razem == 0 ? 0 : (double)elektryki / razem * 100.0;
+
+                return (
+                    Dzien: g.Key,
+                    UdzialElektrykow: udzial
+                );
+            })
+            .OrderBy(x => x.Dzien == DayOfWeek.Sunday ? 7 : (int)x.Dzien)
+            .ToList();
+    }
     
 }

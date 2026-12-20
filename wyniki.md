@@ -3,7 +3,7 @@
 - Przejazdy po walidacji: 4,965,672
 - Stacje: 2,501
 - Dni pogody: 30
-- Czas wczytywania: 17.1 s
+- Czas wczytywania: 16.5 s
 
 ## 1. Srednia predkosc w zaleznosci od pogody
 
@@ -28,7 +28,7 @@
 
 ## 3. Top 5 najpopularniejszych stacji startowych
 
-| Stacja | Przejazdy |
+| Stacja | liczba przejazdow |
 |---|---|
 | W 21 St & 6 Ave | 17,271 |
 | Pier 61 at Chelsea Piers | 16,841 |
@@ -50,4 +50,16 @@
 | W 225 St & Exterior St -> Echo Pl & Grand Concourse | 1424.9 | Classic | Casual |
 | Frederick Douglass Blvd & W 115 St -> W 42 St & 6 Ave | 1413.8 | Classic | Casual |
 | 4 Ave & E 12 St -> Lexington Ave & E 127 St | 1413.1 | Classic | Casual |
+
+## 5. Udzial rowerow elektrycznych w dniach tygodnia procentowo
+
+| Dzien tygodnia | Udzial elektrykow [%] |
+|---|---|
+| Monday | 71.5% |
+| Tuesday | 71.8% |
+| Wednesday | 71.9% |
+| Thursday | 72.7% |
+| Friday | 73.6% |
+| Saturday | 73.5% |
+| Sunday | 73.7% |
 

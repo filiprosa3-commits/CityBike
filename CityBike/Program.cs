@@ -48,7 +48,7 @@ writer.WriteLine();
 // 3. Top 5 najpopularniejszych stacji startowych
 writer.WriteLine("## 3. Top 5 najpopularniejszych stacji startowych");
 writer.WriteLine();
-writer.WriteLine("| Stacja | Przejazdy |");
+writer.WriteLine("| Stacja | liczba przejazdow |");
 writer.WriteLine("|---|---|");
 foreach (var s in Queries.Top5StacjiStartowych(rides, stations))
     writer.WriteLine($"| {s.Stacja} | {s.Przejazdy:N0} |");
@@ -61,7 +61,14 @@ writer.WriteLine("|---|---|---|---|");
 foreach (var t in Queries.Top10NajdluzszychCzasowo(rides, stations))
     writer.WriteLine($"| {t.Trasa} | {t.CzasMinuty:F1} | {t.Rower} | {t.Uzytkownik} |");
 writer.WriteLine();
-
+// 5. Udzial rowerow elektrycznych w poszczegolnych dniach tygodnia procentowo
+writer.WriteLine("## 5. Udzial rowerow elektrycznych w dniach tygodnia procentowo");
+writer.WriteLine();
+writer.WriteLine("| Dzien tygodnia | Udzial elektrykow [%] |");
+writer.WriteLine("|---|---|");
+foreach (var u in Queries.UdzialElektrykowWDniach(rides))
+    writer.WriteLine($"| {u.Dzien} | {u.UdzialElektrykow:F1}% |");
+writer.WriteLine();
 
 
 Console.WriteLine($"Gotowe w {sw.Elapsed.TotalSeconds:F1} s. Wyniki zapisano do wyniki.md");
