@@ -45,3 +45,11 @@ foreach (var d in Queries.SzczytWDniachTygodnia(rides))
 writer.WriteLine();
 
 Console.WriteLine($"Gotowe w {sw.Elapsed.TotalSeconds:F1} s. Wyniki zapisano do wyniki.md");
+// 3. Top 10 najpopularniejszych stacji startowych
+writer.WriteLine("## 3. Top 10 najpopularniejszych stacji startowych");
+writer.WriteLine();
+writer.WriteLine("| Stacja | Przejazdy |");
+writer.WriteLine("|---|---|");
+foreach (var s in Queries.Top5StacjiStartowych(rides, stations))
+    writer.WriteLine($"| {s.Stacja} | {s.Przejazdy:N0} |");
+writer.WriteLine();

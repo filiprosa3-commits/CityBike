@@ -62,4 +62,19 @@ public static class Queries
             .OrderBy(x => x.Dzien == DayOfWeek.Sunday ? 7 : (int)x.Dzien)
             .ToList();
     }
+    //kwerenda3: top5 najpopularniejszych stacji startowych z liczba przejazdow
+    public static List<(string Stacja, int Przejazdy)> Top5StacjiStartowych(
+        List<Ride> rides, Dictionary<string, Station> stations)
+    {
+        return rides
+            .Where(r => stations.ContainsKey(r.StartStationId))
+            .GroupBy(r => r.StartStationId)
+            .OrderByDescending(g => g.Count())
+            .Take(5)
+            .Select(g => (
+                Stacja: stations[g.Key].Name,
+                Przejazdy: g.Count()
+            ))
+            .ToList();
+    }
 }
