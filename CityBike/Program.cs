@@ -53,13 +53,13 @@ writer.WriteLine("|---|---|");
 foreach (var s in Queries.Top5StacjiStartowych(rides, stations))
     writer.WriteLine($"| {s.Stacja} | {s.Przejazdy:N0} |");
 writer.WriteLine();
-// 4. Top 10 najdluzszych czasowo przejazdow 
-writer.WriteLine("## 4. Top 10 najdluzszych czasowo przejazdow ");
+// 4. Top 10 najdluzszych wypozyczen czasowo
+writer.WriteLine("## 4. Top 10 najdluzszych wypozyczen czasowo");
 writer.WriteLine();
-writer.WriteLine("| Trasa | Czas [min] | Dystans [km] | Rower | Uzytkownik |");
-writer.WriteLine("|---|---|---|---|---|");
+writer.WriteLine("| Trasa | Czas [min] | typ roweru | jaki rodzaj uzytkownika |");
+writer.WriteLine("|---|---|---|---|");
 foreach (var t in Queries.Top10NajdluzszychCzasowo(rides, stations))
-    writer.WriteLine($"| {t.Trasa} | {t.CzasMinuty:F1} | {t.DystansKm:F2} | {t.Rower} | {t.Uzytkownik} |");
+    writer.WriteLine($"| {t.Trasa} | {t.CzasMinuty:F1} | {t.Rower} | {t.Uzytkownik} |");
 writer.WriteLine();
 
 

@@ -77,8 +77,8 @@ public static class Queries
             ))
             .ToList();
     }
-    //kwerenda4: top10 najdluzszych czasowo przejazdow
-    public static List<(string Trasa, double CzasMinuty, double DystansKm, BikeType Rower, RiderType Uzytkownik)> Top10NajdluzszychCzasowo(
+    // kwerenda 4: top 10 najdluzszych wypozyczen czasowo
+    public static List<(string Trasa, double CzasMinuty, BikeType Rower, RiderType Uzytkownik)> Top10NajdluzszychCzasowo(
         List<Ride> rides, Dictionary<string, Station> stations)
     {
         return rides
@@ -90,14 +90,10 @@ public static class Queries
             {
                 var start = stations[r.StartStationId];
                 var koniec = stations[r.EndStationId];
-                double dystans = r.StartStationId == r.EndStationId
-                    ? 0
-                    : Station.DystansKm(start, koniec);
 
                 return (
                     Trasa: $"{start.Name} -> {koniec.Name}",
                     CzasMinuty: r.CzasMinuty,
-                    DystansKm: dystans,
                     Rower: r.BikeType,
                     Uzytkownik: r.RiderType
                 );
