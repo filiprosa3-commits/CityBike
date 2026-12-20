@@ -69,6 +69,13 @@ writer.WriteLine("|---|---|");
 foreach (var u in Queries.UdzialElektrykowWDniach(rides))
     writer.WriteLine($"| {u.Dzien} | {u.UdzialElektrykow:F1}% |");
 writer.WriteLine();
-
+// 6. Porownanie stylu jazdy Member vs Casual
+writer.WriteLine("## 6. Porownanie stylu jazdy Member vs Casual");
+writer.WriteLine();
+writer.WriteLine("| Uzytkownik | Przejazdy | Sredni czas [min] | Sredni dystans [km] | Udzial elektrykow [%] |");
+writer.WriteLine("|---|---|---|---|---|");
+foreach (var m in Queries.MemberVsCasual(rides, stations))
+    writer.WriteLine($"| {m.Uzytkownik} | {m.Przejazdy:N0} | {m.SredniCzas:F1} | {m.SredniDystans:F2} | {m.UdzialElektrykow:F1}% |");
+writer.WriteLine();
 
 Console.WriteLine($"Gotowe w {sw.Elapsed.TotalSeconds:F1} s. Wyniki zapisano do wyniki.md");

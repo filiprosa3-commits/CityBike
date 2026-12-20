@@ -3,7 +3,7 @@
 - Przejazdy po walidacji: 4,965,672
 - Stacje: 2,501
 - Dni pogody: 30
-- Czas wczytywania: 16.5 s
+- Czas wczytywania: 16.6 s
 
 ## 1. Srednia predkosc w zaleznosci od pogody
 
@@ -62,4 +62,11 @@
 | Friday | 73.6% |
 | Saturday | 73.5% |
 | Sunday | 73.7% |
+
+## 6. Porownanie stylu jazdy Member vs Casual
+
+| Uzytkownik | Przejazdy | Sredni czas [min] | Sredni dystans [km] | Udzial elektrykow [%] |
+|---|---|---|---|---|
+| Casual | 929,267 | 18.1 | 2.20 | 76.8% |
+| Member | 4,036,405 | 11.8 | 2.05 | 71.6% |
 

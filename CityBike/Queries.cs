@@ -120,5 +120,32 @@ public static class Queries
             .OrderBy(x => x.Dzien == DayOfWeek.Sunday ? 7 : (int)x.Dzien)
             .ToList();
     }
+    // kwerenda 6: porownanie stylu jazdy Member vs Casual
+    public static List<(RiderType Uzytkownik, int Przejazdy, double SredniCzas, double SredniDystans, double UdzialElektrykow)> MemberVsCasual(
+        List<Ride> rides, Dictionary<string, Station> stations)
+    {
+        return rides
+            .Where(r => stations.ContainsKey(r.StartStationId)
+                        && stations.ContainsKey(r.EndStationId))
+            .GroupBy(r => r.RiderType)
+            .Select(g =>
+            {
+                int razem = g.Count();
+                int elektryki = g.Count(r => r.BikeType != BikeType.Classic);
+
+                double sredniDystans = g.Average(r =>
+                    r.StartStationId == r.EndStationId
+                        ? 0
+                        : Station.DystansKm(stations[r.StartStationId], stations[r.EndStationId]));
+
+                return (
+                    Uzytkownik: g.Key,
+                    Przejazdy: razem,
+                    SredniCzas: g.Average(r => r.CzasMinuty),
+                    SredniDystans: sredniDystans,
+                    UdzialElektrykow: razem == 0 ? 0 : (double)elektryki / razem * 100.0
+                );
+            }).ToList();
+    }
     
 }
