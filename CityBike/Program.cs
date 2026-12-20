@@ -44,12 +44,24 @@ foreach (var d in Queries.SzczytWDniachTygodnia(rides))
     writer.WriteLine($"| {d.Dzien} | {d.GodzinaSzczytu:00}:00 | {d.SrednioPrzejazdow:F0} |");
 writer.WriteLine();
 
-Console.WriteLine($"Gotowe w {sw.Elapsed.TotalSeconds:F1} s. Wyniki zapisano do wyniki.md");
-// 3. Top 10 najpopularniejszych stacji startowych
-writer.WriteLine("## 3. Top 10 najpopularniejszych stacji startowych");
+
+// 3. Top 5 najpopularniejszych stacji startowych
+writer.WriteLine("## 3. Top 5 najpopularniejszych stacji startowych");
 writer.WriteLine();
 writer.WriteLine("| Stacja | Przejazdy |");
 writer.WriteLine("|---|---|");
 foreach (var s in Queries.Top5StacjiStartowych(rides, stations))
     writer.WriteLine($"| {s.Stacja} | {s.Przejazdy:N0} |");
 writer.WriteLine();
+// 4. Top 10 najdluzszych czasowo przejazdow 
+writer.WriteLine("## 4. Top 10 najdluzszych czasowo przejazdow ");
+writer.WriteLine();
+writer.WriteLine("| Trasa | Czas [min] | Dystans [km] | Rower | Uzytkownik |");
+writer.WriteLine("|---|---|---|---|---|");
+foreach (var t in Queries.Top10NajdluzszychCzasowo(rides, stations))
+    writer.WriteLine($"| {t.Trasa} | {t.CzasMinuty:F1} | {t.DystansKm:F2} | {t.Rower} | {t.Uzytkownik} |");
+writer.WriteLine();
+
+
+
+Console.WriteLine($"Gotowe w {sw.Elapsed.TotalSeconds:F1} s. Wyniki zapisano do wyniki.md");
